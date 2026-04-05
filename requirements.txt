@@ -1,0 +1,25 @@
+# requirements.txt — Install all dependencies with:
+# pip install -r requirements.txt
+
+# Document loading
+pymupdf>=1.23.0
+
+# Text chunking
+langchain-text-splitters>=0.0.1
+langchain>=0.1.0
+
+# Embeddings
+sentence-transformers>=2.3.0
+
+# Vector databases
+faiss-cpu>=1.7.4
+chromadb>=0.4.22
+
+# LLM via Groq
+groq>=0.4.0
+
+# UI
+streamlit>=1.31.0
+
+# Utilities
+numpy>=1.24.0
