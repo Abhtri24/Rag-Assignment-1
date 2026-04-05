@@ -69,16 +69,6 @@ python main.py --compare "Explain binary search."
 
 ---
 
-## Experiment Configurations
-
-| Setting         | Config A (Experiment A)         | Config B (Experiment B)    |
-|-----------------|----------------------------------|----------------------------|
-| Chunk size      | 500 chars, 50 overlap            | 1000 chars, 100 overlap     |
-| Embedding model | all-MiniLM-L6-v2 (384-dim)       | BAAI/bge-small-en (384-dim) |
-| Vector DB       | FAISS                            | ChromaDB                   |
-| LLM             | LLaMA 3 8B (via Groq)            | Gemma 2 9B (via Groq)      |
-
-To switch configs, edit `config.py` or use the Streamlit dropdowns.
 
 ---
 
@@ -95,7 +85,7 @@ To switch configs, edit `config.py` or use the Streamlit dropdowns.
 
 ---
 
-## How RAG Works (for Viva)
+## How RAG Works 
 
 ```
 User Query
@@ -111,11 +101,5 @@ Send prompt to LLM (LLaMA or Gemma via Groq)
 Return grounded answer + show source chunks
 ```
 
-## Key Design Decisions
 
-- **Modular**: each folder = one responsibility, easy to swap components
-- **Configurable**: change everything from `config.py` without touching logic
-- **Two vector DBs**: FAISS (fast, in-memory) vs Chroma (persistent, no external server)
-- **Two embedding models**: MiniLM (speed) vs BGE (quality)
-- **Two LLMs**: LLaMA 3 vs Gemma 2, both free on Groq
 - **Low temperature (0.2)**: keeps answers factual and grounded in context
